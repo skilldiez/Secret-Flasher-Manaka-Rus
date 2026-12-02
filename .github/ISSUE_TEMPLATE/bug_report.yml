@@ -1,0 +1,70 @@
+name: Сообщить о проблеме
+description: Не работает перевод, игра падает, что-то осталось без перевода
+title: "[Проблема] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаешь сделать перевод лучше.
+        Перед созданием issue проверь [FAQ](../../#-частые-вопросы) — возможно, ответ уже есть.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Что случилось?
+      options:
+        - Перевод не применился (текст на английском/японском)
+        - Игра падает
+        - Часть текста не переведена
+        - Неправильный или кривой перевод
+        - Другое
+    validations:
+      required: true
+
+  - type: input
+    id: game-version
+    attributes:
+      label: Версия игры
+      description: Например, v1.07
+      placeholder: v1.07
+    validations:
+      required: true
+
+  - type: input
+    id: bepinex
+    attributes:
+      label: Версия BepInEx
+      description: Например, 6.0.0-be.735 (IL2CPP, x64)
+      placeholder: 6.0.0-be.735 (IL2CPP, x64)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Что именно происходит
+      description: Опиши шаги: что открыл, что нажал, что увидел
+      placeholder: |
+        1. Загрузил сейв
+        2. Открыл системное меню
+        3. В настройках графики подпись осталась на английском
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Лог BepInEx
+      description: Содержимое файла `BepInEx\LogOutput.log`
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Скриншоты
+      description: Перетащи сюда картинки — так проблему видно сразу
+    validations:
+      required: false

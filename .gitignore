@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+dist/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Local / diagnostics
+selftest
+dump_latest.json
+dumps/
+*.log
